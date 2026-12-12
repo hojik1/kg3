@@ -19,7 +19,13 @@ public class Main {
 
         System.out.println("Vertices: " + model.vertices.size());
         System.out.println("Texture vertices: " + model.textureVertices.size());
-        System.out.println("Normals: " + model.normals.size());
+        System.out.println("Original normals: " + model.normals.size());
         System.out.println("Polygons: " + model.polygons.size());
+
+        System.out.println("Calculating normals ...");
+        NormalCalculator.applyToModel(model);
+
+        System.out.println("Calculated normals: " + model.normals.size());
+        System.out.println("Normals calculation completed!");
     }
 }
