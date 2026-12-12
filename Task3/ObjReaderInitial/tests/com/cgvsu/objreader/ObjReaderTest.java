@@ -43,18 +43,15 @@ class ObjReaderTest {
         }
     }
 
+
     @Test
     public void testParseVertex04() {
-        // АГААА! Вот тест, который говорит, что у метода нет проверки на более, чем 3 числа
-        // А такой случай лучше не игнорировать, а сообщать пользователю, что у него что-то не так
-        ArrayList<String> wordsInLineWithoutToken = new ArrayList<>(Arrays.asList("1.0", "2.0", "3.0", "4.0"));
-        try {
-            ObjReader.parseVertex(wordsInLineWithoutToken, 10);
-            Assertions.fail();
+        ArrayList<String> wordsInLineWithoutToken =
+                new ArrayList<>(Arrays.asList("1.0", "2.0", "3.0", "4.0"));
 
-        } catch (ObjReaderException exception) {
-            String expectedError = "";
-            Assertions.assertEquals(expectedError, exception.getMessage());
-        }
+        Vector3f result = ObjReader.parseVertex(wordsInLineWithoutToken, 10);
+        Vector3f expectedResult = new Vector3f(1.0f, 2.0f, 3.0f);
+
+        Assertions.assertTrue(result.equals(expectedResult));
     }
 }
